@@ -1,0 +1,35 @@
+import React from "react";
+import { assets } from "../assets/assets";
+import { useNavigate } from "react-router-dom";
+import { useAppContext } from "../context/AppContext";
+
+const NavBar = () => {
+
+    const {navigate,token}=useAppContext()
+
+
+  return (
+    <div className="flex justify-between items-center py-4 px-4 sm:px-8 md:px-16 xl:px-32 cursor-pointer">
+      <img
+        src={assets.logo}
+        alt="Logo"
+        onClick={()=>navigate("/")}
+        className="w-24 sm:w-32 md:w-40 xl:w-44 cursor-pointer"
+      />
+
+      <button
+      onClick={()=>navigate("/admin")}
+        className="flex items-center gap-2 rounded-full 
+                   text-xs sm:text-sm md:text-base 
+                   cursor-pointer bg-primary text-white 
+                   px-6 sm:px-8 md:px-10 
+                   py-2 sm:py-2.5"
+      >
+        {token ? "Dashboard" : "Login"}
+        <img src={assets.arrow} alt="Arrow" className="w-3 sm:w-4 md:w-5" />
+      </button>
+    </div>
+  );
+};
+
+export default NavBar;
